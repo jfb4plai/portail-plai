@@ -2170,7 +2170,7 @@ const apps: AppItem[] = [
     id: 'diffactif',
     audience: 'enseignant',
     name: 'DiffActif',
-    description: "Différenciation pédagogique par Aménagements Universels (AUs) : cartographie les profils de besoins (DYS, TDAH, HPI, allophone, décrocheur), génère des variantes d'activités adaptées par profil via IA (split 80/20), planifie des séquences différenciées avec AUs intégrés, suit la progression de la pratique. Codes anonymes. 8 références RISS vérifiées.",
+    description: "Différenciation pédagogique par Aménagements Universels (AUs) : importe une feuille existante (PDF, Word, photo ou scan), l'IA la lit sous forme structurée sans jamais compléter une réponse, puis la mise en page AU est calculée par le code (numérotation, sauts de page, espaces-réponse). Relecture obligatoire : les passages douteux sont signalés et le document reste éditable avant export. Variantes par profil (DYS, TDAH, HPI, allophone, décrocheur) via IA (split 80/20), pictogrammes vérifiés, export Word, séquences différenciées, suivi de la progression. Codes anonymes. 8 références RISS vérifiées.",
     url: 'https://diffactif.vercel.app',
     emoji: '🧩',
     category: 'Différenciation',
@@ -2228,7 +2228,8 @@ const apps: AppItem[] = [
           {
             title: "2. Adapter une activité",
             items: [
-              "Allez dans 'Adapter' et collez le texte d'une activité existante (exercice, consigne, document).",
+              "Allez dans 'Adapter' et importez une activité existante : PDF, Word, photo ou scan (10 Mo maximum). Vous pouvez aussi coller le texte.",
+              "Relisez le document AU produit : les passages douteux sont signalés, et le texte reste modifiable avant export.",
               "Sélectionnez les profils cibles et la matière.",
               "Cliquez 'Générer' — l'IA produit une variante par profil en 10 à 20 secondes.",
               "Chaque variante reste modifiable : le 20% enseignant s'applique ici — ajustez selon ce que vous savez de vos élèves.",
