@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Difficultés visuo-spatiales : pas toujours une dyspraxie</title>
+<meta name="description" content="Une difficulté visuo-spatiale ne signifie pas toujours dyspraxie : enquête dans le corpus scientifique RISS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f7;--surface:#fff;--surface2:#f4f2ee;--border:#e8e4dd;--border2:#d4cfc6;
+  --text:#1a1814;--text2:#4a463f;--text3:#6b665d;
+  --teal:#0f6e56;--teal-bg:#e1f5ee;--teal-border:#1d9e75;
+  --orange:#f97316;--orange-bg:#fff0e3;--orange-dark:#b45309;
+  --t:.7s;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+/* Filigrane B sur toute la page : fixe, très pâle, derrière le contenu */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("fonds/fond-b-filigrane.svg") center/cover no-repeat;opacity:.22}
+@media (prefers-contrast:more){body::before{display:none}}
+body{font-family:"DM Sans",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:18px;line-height:1.65}
+a{color:var(--teal)}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;color:var(--teal);line-height:1.15}
+
+/* Navigation et bandeau de contact PLAI */
+.nav{position:sticky;top:0;z-index:50;background:rgba(250,249,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);height:52px;padding:0 24px;display:flex;align-items:center;gap:12px}
+.nav img{height:28px;width:auto}
+.nav span{font-family:"DM Serif Display",Georgia,serif;font-size:18px}
+.banner{background:var(--teal-bg);border-bottom:1px solid var(--teal-border);padding:.65rem 1.5rem;text-align:center;font-size:16px;color:var(--teal)}
+.banner a{font-weight:600}
+
+/* Ouverture avec l'illustration D (parcours du regard) */
+.hero-wrap{background:url("fonds/fond-d-regard.svg") right center/cover no-repeat;border-bottom:1px solid var(--border)}
+.hero{max-width:1080px;margin:0 auto;padding:84px 24px 64px;min-height:440px}
+.hero>*{max-width:560px}
+.kicker{font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-dark)}
+.hero h1{font-size:clamp(2.1rem,5vw,3.2rem);margin:12px 0 18px}
+.hero p{color:var(--text2)}
+.legende{max-width:1080px;margin:0 auto;padding:20px 24px 0;display:flex;flex-wrap:wrap;gap:10px 18px;font-size:16px;color:var(--text2)}
+
+/* Statuts */
+.st{display:inline-block;font-size:15px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid;white-space:nowrap}
+.st.c{background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal)}
+.st.e{background:#eef3fb;border-color:#9db8e0;color:#1f4a8a}
+.st.d{background:var(--orange-bg);border-color:var(--orange);color:var(--orange-dark)}
+.st.n{background:var(--surface2);border-color:var(--border2);color:var(--text2)}
+
+/* Séquence : scène collée à gauche, étiquettes qui défilent à droite */
+.chap{max-width:1080px;margin:0 auto;padding:56px 24px 0}
+.chap h2{font-size:clamp(1.7rem,3.4vw,2.3rem)}
+.chap .num{font-size:16px;font-weight:600;color:var(--orange-dark);letter-spacing:.06em;text-transform:uppercase}
+.sequence{max-width:1080px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px}
+.scene{position:sticky;top:52px;height:calc(100vh - 52px);display:flex;align-items:center}
+.scene svg{width:100%;height:auto;max-height:76vh;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 30px rgba(26,24,20,.06)}
+.etqs{padding:18vh 0}
+.etq{min-height:56vh;display:flex;align-items:center}
+.etq .carte{background:var(--surface);border:1px solid var(--border);border-left:6px solid var(--border2);border-radius:10px;padding:18px 20px;opacity:.5;transition:opacity .4s,border-color .4s}
+.etq.vue .carte{opacity:1;border-left-color:var(--orange)}
+.etq p{margin-bottom:10px}
+.src{font-size:16px;color:var(--text3);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.src a{color:var(--text3)}
+
+/* Éléments de scène (SVG) pilotés par data-from / data-to */
+.scene svg text{font-family:"DM Sans",Arial,sans-serif;fill:var(--text)}
+.el{opacity:0;translate:0 10px;transition:opacity var(--t) ease,translate var(--t) ease}
+.el.on{opacity:1;translate:0 0}
+.trace{stroke-dasharray:1;stroke-dashoffset:1;opacity:1;translate:0 0;transition:stroke-dashoffset .8s ease}
+.trace.on{stroke-dashoffset:0}
+.nd{fill:var(--surface);stroke:var(--teal);stroke-width:2.5}
+.nd.or{stroke:var(--orange);fill:var(--orange-bg)}
+.tile{fill:var(--surface2);stroke:var(--border2);stroke-width:2;transition:all var(--t) ease}
+.tile.on{fill:var(--orange-bg);stroke:var(--orange)}
+.tile.on.vert{fill:var(--teal-bg);stroke:var(--teal-border)}
+.tile.hot{stroke-width:4}
+.tl{opacity:.55;transition:opacity var(--t)}
+.tl.on{opacity:1}
+
+/* Conclusions */
+.apres{max-width:820px;margin:0 auto;padding:80px 24px 24px}
+.apres h2{font-size:2rem;margin-bottom:16px}
+.apres ul{margin:12px 0 0 1.2em}
+.apres li{margin-bottom:10px}
+.bloc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin:20px 0}
+.bloc.alerte{background:var(--orange-bg);border-color:var(--orange)}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:12px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-weight:600;color:var(--text2);background:var(--surface2)}
+footer{max-width:820px;margin:0 auto;padding:40px 24px 64px;text-align:center;color:var(--text3);font-size:16px}
+footer img{height:40px;width:auto;display:block;margin:0 auto 10px}
+
+@media (max-width:760px){
+  body{font-size:17px}
+  .hero-wrap{background-image:linear-gradient(rgba(250,249,247,.82),rgba(250,249,247,.82)),url("fonds/fond-d-regard.svg");background-position:center,70% center;background-size:auto,cover}
+  .hero{padding:48px 24px 40px;min-height:0}
+  .sequence{grid-template-columns:1fr;gap:0}
+  .scene{height:42vh;background:var(--bg);z-index:5;padding:8px 0}
+  .scene svg{max-height:38vh}
+  .etqs{padding:6vh 0}
+  .etq{min-height:48vh}
+  .chap{padding-top:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav"><img src="plai-logo.jpg" alt="PLAI"><span>Enquête dans le corpus RISS</span></nav>
+<div class="banner">Pour toute question ou demande d'accompagnement, contactez le <strong>référent numérique du PLAI</strong> : <a href="mailto:jeanfrancois.beguin@ens.ecl.be">jeanfrancois.beguin@ens.ecl.be</a></div>
+
+<div class="hero-wrap">
+<header class="hero">
+  <p class="kicker">PLAI · Troubles des apprentissages</p>
+  <h1>Difficultés visuo-spatiales : pas toujours une dyspraxie</h1>
+  <p>Devant un élève qui peine à organiser une feuille, copier une figure ou se repérer, la dyspraxie vient souvent à l'esprit en premier, parfois seule. La recherche francophone du corpus RISS décrit pourtant les mêmes difficultés dans bien d'autres situations.</p>
+</header>
+</div>
+<div class="legende" role="note" aria-label="Légende des statuts">
+  <span><span class="st c">Constaté</span> lu dans le texte de la source</span>
+  <span><span class="st e">Extrait</span> lu dans un extrait seulement</span>
+  <span><span class="st d">Déduit</span> raisonnement de l'auteur de cette page</span>
+</div>
+
+<!-- ============ SÉQUENCE 1 ============ -->
+<div class="chap"><p class="num">1 · Le raccourci</p><h2>Une difficulté visuo-spatiale, une seule piste ?</h2></div>
+<section class="sequence" id="s1">
+  <div class="scene" data-etat="4" aria-hidden="true">
+    <svg viewBox="0 0 400 300">
+      <rect class="nd" x="14" y="118" width="150" height="64" rx="12"/>
+      <text x="89" y="146" text-anchor="middle" font-size="17" font-weight="600">Difficulté</text>
+      <text x="89" y="168" text-anchor="middle" font-size="17" font-weight="600">visuo-spatiale</text>
+
+      <rect class="nd" x="236" y="14" width="150" height="44" rx="10"/>
+      <text x="311" y="42" text-anchor="middle" font-size="16" font-weight="600">Dyspraxie (TDC)</text>
+      <path class="el trace" data-from="1" pathLength="1" d="M166 140 L232 40" fill="none" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+      <g class="el" data-from="1" data-to="1"><rect x="44" y="82" width="90" height="28" rx="14" fill="#fff0e3" stroke="#f97316" stroke-width="2"/><text x="89" y="102" text-anchor="middle" font-size="16" font-weight="600" style="fill:#b45309">réflexe</text></g>
+
+      <g class="el" data-from="2" data-to="3"><text x="89" y="212" text-anchor="middle" font-size="16" font-style="italic">« dyspraxie</text><text x="89" y="232" text-anchor="middle" font-size="16" font-style="italic">visuo-spatiale »</text>
+        <rect x="6" y="246" width="166" height="28" rx="14" fill="#f4f2ee" stroke="#d4cfc6" stroke-width="2"/><text x="89" y="266" text-anchor="middle" font-size="16" font-weight="600">terme non officiel</text></g>
+
+      <g class="el" data-from="3"><path d="M166 150 L232 96" fill="none" stroke="#0f6e56" stroke-width="3" stroke-dasharray="7 6"/>
+        <rect class="nd" x="236" y="72" width="150" height="44" rx="10"/><text x="311" y="100" text-anchor="middle" font-size="16" font-weight="600">SDNV</text></g>
+
+      <g class="el" data-from="4"><path d="M166 160 L232 150" fill="none" stroke="#1d9e75" stroke-width="3.5" stroke-linecap="round"/>
+        <rect class="nd" x="236" y="130" width="150" height="44" rx="10"/><text x="311" y="158" text-anchor="middle" font-size="16" font-weight="600">TDAH</text></g>
+      <g class="el" data-from="4"><path d="M166 170 L232 210" fill="none" stroke="#1d9e75" stroke-width="3.5" stroke-linecap="round"/>
+        <rect class="nd" x="236" y="188" width="150" height="44" rx="10"/><text x="311" y="216" text-anchor="middle" font-size="16" font-weight="600">Dyscalculie</text></g>
+      <g class="el" data-from="4"><path d="M166 180 L232 262" fill="none" stroke="#1d9e75" stroke-width="3.5" stroke-linecap="round"/>
+        <rect class="nd" x="236" y="246" width="150" height="44" rx="10"/><text x="311" y="274" text-anchor="middle" font-size="16" font-weight="600">Vision, naissance…</text></g>
+      <g class="el" data-from="4"><text x="89" y="212" text-anchor="middle" font-size="17" font-weight="600" style="fill:#b45309">une difficulté,</text><text x="89" y="234" text-anchor="middle" font-size="17" font-weight="600" style="fill:#b45309">plusieurs pistes</text></g>
+    </svg>
+  </div>
+  <div class="etqs">
+    <div class="etq" data-etat="1"><div class="carte">
+      <p>Dans la pratique, une difficulté visuo-spatiale évoque presque aussitôt la dyspraxie.</p>
+      <div class="src"><span class="st n">Point de départ</span> observation de terrain, hors RISS</div></div></div>
+    <div class="etq" data-etat="2"><div class="carte">
+      <p>L'expression « dyspraxie visuo-spatiale » est très répandue en français, mais le terme n'existe pas officiellement.</p>
+      <div class="src"><span class="st c">Constaté</span> <a href="https://dumas.ccsd.cnrs.fr/dumas-05139935">Gruel, 2025</a></div></div></div>
+    <div class="etq" data-etat="3"><div class="carte">
+      <p>Certains auteurs récents l'emploient comme synonyme du syndrome de dysfonctions non verbales (SDNV), lui-même non reconnu par le DSM-5 ni la CIM-11. L'équipe du centre Résodys s'en écarte : sur 89 enfants, un trouble visuo-spatial avéré est « loin d'être constant ».</p>
+      <div class="src"><span class="st c">Constaté</span> <a href="https://doi.org/10.1016/j.neurenf.2025.06.002">Joffroy-Frixons et al., 2025</a></div></div></div>
+    <div class="etq" data-etat="4"><div class="carte">
+      <p>Or la littérature décrit des difficultés visuo-spatiales dans bien d'autres situations : attention, calcul, vision, naissance, génétique. La suite les passe en revue.</p>
+      <div class="src"><span class="st d">Déduit</span> de la séquence 2</div></div></div>
+  </div>
+</section>
+
+<!-- ============ SÉQUENCE 2 ============ -->
+<div class="chap"><p class="num">2 · D'autres origines</p><h2>Les mêmes difficultés, ailleurs que dans la dyspraxie</h2></div>
+<section class="sequence" id="s2">
+  <div class="scene" data-etat="6" aria-hidden="true">
+    <svg viewBox="0 0 400 300">
+      <g data-g="1"><rect class="tile" x="12" y="10" width="118" height="62" rx="12"/><text class="tl" x="71" y="47" text-anchor="middle" font-size="16" font-weight="600">Dyscalculie</text></g>
+      <g data-g="1"><rect class="tile" x="141" y="10" width="118" height="62" rx="12"/><text class="tl" x="200" y="37" text-anchor="middle" font-size="16" font-weight="600">Profil</text><text class="tl" x="200" y="57" text-anchor="middle" font-size="16" font-weight="600">non verbal</text></g>
+      <g data-g="2"><rect class="tile" x="270" y="10" width="118" height="62" rx="12"/><text class="tl" x="329" y="47" text-anchor="middle" font-size="16" font-weight="600">TDAH</text></g>
+
+      <g data-g="3"><rect class="tile" x="12" y="82" width="118" height="62" rx="12"/><text class="tl" x="71" y="109" text-anchor="middle" font-size="16" font-weight="600">Grande</text><text class="tl" x="71" y="129" text-anchor="middle" font-size="16" font-weight="600">prématurité</text></g>
+      <g data-g="3"><rect class="tile" x="141" y="82" width="118" height="62" rx="12"/><text class="tl" x="200" y="109" text-anchor="middle" font-size="16" font-weight="600">AVC</text><text class="tl" x="200" y="129" text-anchor="middle" font-size="16" font-weight="600">néonatal</text></g>
+      <g data-g="4"><rect class="tile" x="270" y="82" width="118" height="62" rx="12"/><text class="tl" x="329" y="109" text-anchor="middle" font-size="16" font-weight="600">Troubles</text><text class="tl" x="329" y="129" text-anchor="middle" font-size="16" font-weight="600">neurovisuels</text></g>
+
+      <g data-g="4"><rect class="tile" x="12" y="154" width="118" height="62" rx="12"/><text class="tl" x="71" y="191" text-anchor="middle" font-size="16" font-weight="600">Strabisme</text></g>
+      <g data-g="5"><rect class="tile" x="141" y="154" width="118" height="62" rx="12"/><text class="tl" x="200" y="181" text-anchor="middle" font-size="16" font-weight="600">Neurofibro-</text><text class="tl" x="200" y="201" text-anchor="middle" font-size="16" font-weight="600">matose 1</text></g>
+      <g data-g="5"><rect class="tile" x="270" y="154" width="118" height="62" rx="12"/><text class="tl" x="329" y="181" text-anchor="middle" font-size="16" font-weight="600">Syndrome</text><text class="tl" x="329" y="201" text-anchor="middle" font-size="16" font-weight="600">de Williams</text></g>
+
+      <g data-g="5"><rect class="tile" x="12" y="226" width="118" height="62" rx="12"/><text class="tl" x="71" y="253" text-anchor="middle" font-size="16" font-weight="600">Délétion</text><text class="tl" x="71" y="273" text-anchor="middle" font-size="16" font-weight="600">22q11.2</text></g>
+      <g data-g="6" data-vert="1"><rect class="tile" x="141" y="226" width="118" height="62" rx="12"/><text class="tl" x="200" y="263" text-anchor="middle" font-size="16" font-weight="600">Autisme</text></g>
+      <g data-g="6" data-vert="1"><rect class="tile" x="270" y="226" width="118" height="62" rx="12"/><text class="tl" x="329" y="253" text-anchor="middle" font-size="16" font-weight="600">Haut</text><text class="tl" x="329" y="273" text-anchor="middle" font-size="16" font-weight="600">potentiel</text></g>
+    </svg>
+  </div>
+  <div class="etqs">
+    <div class="etq" data-etat="1"><div class="carte">
+      <p>Des recherches relient la dyscalculie à des troubles visuo-spatiaux généraux, notamment de mémoire de travail visuo-spatiale ; un sous-type « visuo-spatial » de dyscalculie est décrit. Chez les enfants au profil non verbal, la mémoire de travail visuo-spatiale et l'imagerie mentale visuelle sont déficitaires.</p>
+      <div class="src"><span class="st e">Extrait</span> <a href="https://hal.science/tel-01737805">Schwartz, 2017</a> · <a href="https://dumas.ccsd.cnrs.fr/dumas-01521162">Bongiovanni, 2010</a> · <a href="https://dumas.ccsd.cnrs.fr/dumas-05139935">Gruel, 2025</a></div></div></div>
+    <div class="etq" data-etat="2"><div class="carte">
+      <p>Dans le TDAH, les difficultés attentionnelles peuvent compromettre l'acquisition et le traitement des informations visuo-spatiales.</p>
+      <div class="src"><span class="st e">Extrait</span> <a href="https://hal.science/tel-05412255">Diu, 2025</a> (thèse)</div></div></div>
+    <div class="etq" data-etat="3"><div class="carte">
+      <p>Après une grande prématurité, des troubles visuo-moteurs ou visuo-spatiaux sont rapportés. Après un AVC ischémique néonatal, plusieurs études vont dans le sens d'une vulnérabilité des fonctions visuo-spatiales (recommandations de grade C, c'est-à-dire un niveau de preuve modéré à faible).</p>
+      <div class="src"><span class="st e">Extrait</span> <a href="https://dumas.ccsd.cnrs.fr/dumas-04119386">Giraud, 2023</a> · <span class="st c">Constaté</span> <a href="https://hal.science/hal-02007826">Saliba et al., 2017</a></div></div></div>
+    <div class="etq" data-etat="4"><div class="carte">
+      <p>Du côté de l'œil : dans un mémoire d'orthoptie, plus d'un enfant strabique sur deux présente des troubles de la discrimination visuelle, de la mémoire visuelle, des relations spatiales, de la constance de forme et de la discrimination figure-fond. Plus de la moitié des enfants avec une paralysie cérébrale présentent un trouble neurovisuel.</p>
+      <div class="src"><span class="st c">Constaté</span> <a href="https://dumas.ccsd.cnrs.fr/dumas-05008925">Cannesson, 2024</a> · <span class="st e">Extrait</span> <a href="https://dumas.ccsd.cnrs.fr/dumas-03516576">Lamouche, 2021</a></div></div></div>
+    <div class="etq" data-etat="5"><div class="carte">
+      <p>Dans certains syndromes génétiques, le traitement visuo-spatial est atteint : neurofibromatose de type 1 (dans la plupart des cas), syndrome de Williams (traitement spatial « local »). Pour la délétion 22q11.2, des difficultés sont rapportées ; sur 15 enfants, le déficit de comparaison de quantités ne dépend pas de la charge visuo-spatiale, et c'est la mémoire de travail qui est liée à l'arithmétique.</p>
+      <div class="src"><span class="st e">Extrait</span> <a href="https://dumas.ccsd.cnrs.fr/dumas-03999290">Bakiri et al., 2022</a> · <a href="https://hal.science/hal-02951491">Poirel et al., 2011</a> · <span class="st c">Constaté</span> <a href="https://hal.science/hal-04749471">Favre et al., 2024</a></div></div></div>
+    <div class="etq" data-etat="6"><div class="carte">
+      <p>À l'inverse, dans l'autisme, les capacités visuo-spatiales sont préservées voire supérieures, avec des profils plus hétérogènes que chez les neurotypiques (22 adultes autistes, 29 témoins). Chez les enfants à haut potentiel, des activations pariétales plus fortes sont associées à de meilleures compétences visuo-spatiales.</p>
+      <div class="src"><span class="st c">Constaté</span> <a href="https://hal.science/hal-04733991">Diu, Batty et Bouvet, 2024</a> · <span class="st e">Extrait</span> <a href="https://hal.science/tel-04462732">Hamdioui, 2022</a></div></div></div>
+  </div>
+</section>
+
+<!-- ============ SÉQUENCE 3 ============ -->
+<div class="chap"><p class="num">3 · Le mot lui-même</p><h2>« Visuo-spatial » recouvre plusieurs fonctions</h2></div>
+<section class="sequence" id="s3">
+  <div class="scene" data-etat="3" aria-hidden="true">
+    <svg viewBox="0 0 400 300">
+      <rect class="nd or" x="110" y="16" width="180" height="46" rx="23"/>
+      <text x="200" y="46" text-anchor="middle" font-size="19" font-weight="600">visuo-spatial</text>
+      <g class="el" data-from="2"><path d="M170 62 L100 96 M230 62 L300 96 M200 62 L200 96 M150 62 L100 156 M250 62 L300 156" fill="none" stroke="#d4cfc6" stroke-width="2.5"/></g>
+      <g class="el" data-from="2"><rect class="nd" x="12" y="96" width="176" height="52" rx="12"/><text x="100" y="118" text-anchor="middle" font-size="16" font-weight="600">Perception</text><text x="100" y="138" text-anchor="middle" font-size="16" font-weight="600">visuelle</text></g>
+      <g class="el" data-from="2"><rect class="nd" x="212" y="96" width="176" height="52" rx="12"/><text x="300" y="118" text-anchor="middle" font-size="16" font-weight="600">Mémoire de travail</text><text x="300" y="138" text-anchor="middle" font-size="16" font-weight="600">visuo-spatiale</text></g>
+      <g class="el" data-from="2"><rect class="nd" x="12" y="160" width="176" height="52" rx="12"/><text x="100" y="192" text-anchor="middle" font-size="16" font-weight="600">Visuo-construction</text></g>
+      <g class="el" data-from="2"><rect class="nd" x="212" y="160" width="176" height="52" rx="12"/><text x="300" y="182" text-anchor="middle" font-size="16" font-weight="600">Exploration</text><text x="300" y="202" text-anchor="middle" font-size="16" font-weight="600">du regard</text></g>
+      <g class="el" data-from="2"><rect class="nd" x="112" y="224" width="176" height="46" rx="12"/><text x="200" y="253" text-anchor="middle" font-size="16" font-weight="600">Attention visuelle</text></g>
+      <g class="el" data-from="3"><rect x="40" y="276" width="320" height="2" fill="#f97316"/><text x="200" y="296" text-anchor="middle" font-size="16" font-weight="600" style="fill:#b45309">distinguer avant d'aménager</text></g>
+    </svg>
+  </div>
+  <div class="etqs">
+    <div class="etq" data-etat="1"><div class="carte">
+      <p>« Visuo-spatial » est un mot-valise : il sert à désigner des difficultés de natures très différentes, qui n'ont pas les mêmes origines.</p>
+      <div class="src"><span class="st d">Déduit</span> de la séquence 2 et de la suite</div></div></div>
+    <div class="etq" data-etat="2"><div class="carte">
+      <p>Les sources distinguent au moins la perception visuelle, la mémoire de travail visuo-spatiale, la visuo-construction, l'exploration du regard et l'attention visuelle.</p>
+      <div class="src"><span class="st c">Constaté</span> <a href="https://dumas.ccsd.cnrs.fr/dumas-05139935">Gruel, 2025</a> (plan) · <a href="https://hal.science/hal-05295380">Gomez et al., 2025</a> · <span class="st e">Extrait</span> <a href="https://dumas.ccsd.cnrs.fr/dumas-03483925">Descamps, 2021</a> · <a href="https://hal.science/tel-03346010">Vialatte, 2020</a></div></div></div>
+    <div class="etq" data-etat="3"><div class="carte">
+      <p>Un aménagement unique « pour le visuo-spatial » ne peut pas convenir à toutes ces fonctions. Il faut d'abord identifier laquelle est atteinte. La séquence 6 examine les pistes d'aménagement trouvées.</p>
+      <div class="src"><span class="st d">Déduit</span> · suite en séquence 6</div></div></div>
+  </div>
+</section>
+
+<!-- ============ SÉQUENCE 4 ============ -->
+<div class="chap"><p class="num">4 · Le réflexe</p><h2>Pourquoi la dyspraxie vient-elle en premier ?</h2></div>
+<section class="sequence" id="s4">
+  <div class="scene" data-etat="3" aria-hidden="true">
+    <svg viewBox="0 0 400 300">
+      <g class="el" data-from="1"><rect class="nd" x="20" y="20" width="360" height="76" rx="14"/><circle cx="56" cy="58" r="16" fill="#0f6e56"/><text x="56" y="64" text-anchor="middle" font-size="17" font-weight="600" style="fill:#fff">1</text>
+        <text x="86" y="52" font-size="17" font-weight="600">Un mot disponible</text><text x="86" y="76" font-size="16">« dyspraxie visuo-spatiale »</text></g>
+      <g class="el" data-from="2"><rect class="nd" x="20" y="112" width="360" height="76" rx="14"/><circle cx="56" cy="150" r="16" fill="#0f6e56"/><text x="56" y="156" text-anchor="middle" font-size="17" font-weight="600" style="fill:#fff">2</text>
+        <text x="86" y="144" font-size="17" font-weight="600">Des profils moins repérés</text><text x="86" y="168" font-size="16">SDNV : peu identifié</text></g>
+      <g class="el" data-from="3"><rect class="nd or" x="20" y="204" width="360" height="76" rx="14"/><circle cx="56" cy="242" r="16" fill="#f97316"/><text x="56" y="248" text-anchor="middle" font-size="17" font-weight="600" style="fill:#fff">3</text>
+        <text x="86" y="236" font-size="17" font-weight="600">Une recherche centrée</text><text x="86" y="260" font-size="16">3 études sur 3 : dyspraxie</text></g>
+    </svg>
+  </div>
+  <div class="etqs">
+    <div class="etq" data-etat="1"><div class="carte">
+      <p>Le vocabulaire est disponible : « dyspraxie visuo-spatiale » est d'un usage courant en français, et les enseignants et les parents rapportent de grandes difficultés en géométrie chez les enfants dyspraxiques. L'association vient aussi du terrain.</p>
+      <div class="src"><span class="st c">Constaté</span> <a href="https://dumas.ccsd.cnrs.fr/dumas-05139935">Gruel, 2025</a> · <a href="https://hal.science/hal-05177831">Gauduel et al., 2025</a></div></div></div>
+    <div class="etq" data-etat="2"><div class="carte">
+      <p>Les profils voisins sont moins nommés. Sur 89 dossiers du centre Résodys, très peu avaient été identifiés comme relevant d'un SDNV : faute de familiarité des praticiens avec le concept, ou parce que les tests ne montraient pas de déficit net.</p>
+      <div class="src"><span class="st c">Constaté</span> <a href="https://doi.org/10.1016/j.neurenf.2025.06.002">Joffroy-Frixons et al., 2025</a></div></div></div>
+    <div class="etq" data-etat="3"><div class="carte">
+      <p>Dans cette enquête, les études trouvées sur le visuo-spatial en géométrie portent toutes sur des élèves dyspraxiques (Petitfour, Gomez et al., Gauduel et al.). Aucune sur la dyscalculie, le TDAH ou la vision. Reflet de la recherche, ou de mes requêtes : je ne peux pas trancher.</p>
+      <div class="src"><span class="st d">Déduit</span> de mes recherches RISS · <span class="st n">biais possible</span></div></div></div>
+  </div>
+</section>
+
+<!-- ============ SÉQUENCE 5 ============ -->
+<div class="chap"><p class="num">5 · En classe</p><h2>La géométrie : ce que l'on sait, surtout pour la dyspraxie</h2></div>
+<section class="sequence" id="s5">
+  <div class="scene" data-etat="5" aria-hidden="true">
+    <svg viewBox="0 0 400 300">
+      <rect x="110" y="6" width="180" height="26" rx="13" fill="#f4f2ee" stroke="#d4cfc6" stroke-width="2"/><text x="200" y="25" text-anchor="middle" font-size="16" font-weight="600">élèves dyspraxiques</text>
+      <g class="el" data-from="1"><rect class="nd or" x="12" y="42" width="184" height="168" rx="14"/><text x="104" y="68" text-anchor="middle" font-size="19" font-weight="600" style="fill:#b45309">Obstacles</text>
+        <text x="104" y="104" text-anchor="middle" font-size="16">gestes avec</text><text x="104" y="124" text-anchor="middle" font-size="16">les instruments</text>
+        <text x="104" y="152" text-anchor="middle" font-size="16">organisation de</text><text x="104" y="172" text-anchor="middle" font-size="16">la feuille</text>
+        <text x="104" y="198" text-anchor="middle" font-size="16">regard</text></g>
+      <g class="el" data-from="2"><rect class="nd" x="204" y="42" width="184" height="168" rx="14" style="fill:#e1f5ee;stroke:#1d9e75"/><text x="296" y="68" text-anchor="middle" font-size="19" font-weight="600" style="fill:#0f6e56">Préservé</text>
+        <text x="296" y="118" text-anchor="middle" font-size="17">raisonnement</text>
+        <text x="296" y="152" text-anchor="middle" font-size="17">langage</text>
+        <text x="296" y="190" text-anchor="middle" font-size="16" style="fill:#4a463f">selon l'auteure</text></g>
+      <g class="el" data-from="3" data-to="3"><rect x="12" y="224" width="376" height="64" rx="12" fill="#f4f2ee" stroke="#d4cfc6" stroke-width="2"/>
+        <text x="200" y="250" text-anchor="middle" font-size="16" font-weight="600">15 enfants TDC : détection d'un intrus</text>
+        <text x="200" y="272" text-anchor="middle" font-size="16">géométrique moins précise</text></g>
+      <g class="el" data-from="4" data-to="4"><rect x="12" y="224" width="376" height="64" rx="12" fill="#fff0e3" stroke="#f97316" stroke-width="2"/>
+        <text x="200" y="250" text-anchor="middle" font-size="16" font-weight="600" style="fill:#b45309">Alléger les gestes,</text>
+        <text x="200" y="272" text-anchor="middle" font-size="16" font-weight="600" style="fill:#b45309">garder les concepts</text></g>
+      <g class="el" data-from="5"><rect x="12" y="224" width="376" height="64" rx="12" fill="#fff" stroke="#6b665d" stroke-width="2.5" stroke-dasharray="8 7"/>
+        <text x="200" y="250" text-anchor="middle" font-size="16" font-weight="600">Autres profils (calcul, attention, vision)</text>
+        <text x="200" y="272" text-anchor="middle" font-size="16" font-weight="600">aucune étude équivalente trouvée</text></g>
+    </svg>
+  </div>
+  <div class="etqs">
+    <div class="etq" data-etat="1"><div class="carte">
+      <p>Chez des élèves dyspraxiques de 10 à 12 ans observés en classe, les obstacles sont les gestes avec les instruments, l'organisation de la feuille et l'exploration du regard. Un tracé brouillon passe facilement pour de la négligence, alors que l'élève y consacre plus de temps que les autres.</p>
+      <div class="src"><span class="st c">Constaté</span> <a href="https://hal.science/hal-02268415">Petitfour, 2015</a> · observations sur 10 élèves, France</div></div></div>
+    <div class="etq" data-etat="2"><div class="carte">
+      <p>Pour l'auteure, le raisonnement et le langage restent préservés. Elle plaide contre l'évitement de la géométrie, qui offre très tôt un champ d'initiation au raisonnement.</p>
+      <div class="src"><span class="st c">Constaté</span> position de l'auteure, <a href="https://hal.science/hal-02268415">Petitfour, 2015</a></div></div></div>
+    <div class="etq" data-etat="3"><div class="carte">
+      <p>Chez 15 enfants TDC de 9 à 10 ans, la détection d'un intrus géométrique est moins précise que chez 30 enfants sans trouble, sans différence de temps de réponse. L'âge et la motricité sont les principaux prédicteurs de la réussite. Résultats préliminaires.</p>
+      <div class="src"><span class="st c">Constaté</span> <a href="https://hal.science/hal-05177831">Gauduel et al., 2025</a> (poster)</div></div></div>
+    <div class="etq" data-etat="4"><div class="carte">
+      <p>Piste étudiée : un logiciel de géométrie dynamique remplace les gestes fins par un déplacement de souris et un clic. Les auteurs décrivent ce travail comme exploratoire ; son efficacité n'est pas établie ici.</p>
+      <div class="src"><span class="st c">Constaté</span> <a href="https://hal.science/hal-05295380">Gomez et al., 2025</a> · <a href="https://hal.science/hal-02268415">Petitfour, 2015</a></div></div></div>
+    <div class="etq" data-etat="5"><div class="carte">
+      <p>Pour un élève dont la difficulté visuo-spatiale vient d'ailleurs (calcul, attention, vision), cette enquête n'a trouvé aucune étude de classe équivalente. Les obstacles listés ci-dessus ne s'y transposent pas automatiquement.</p>
+      <div class="src"><span class="st d">Déduit</span> · <span class="st n">non étudié</span></div></div></div>
+  </div>
+</section>
+
+<!-- ============ SÉQUENCE 6 ============ -->
+<div class="chap"><p class="num">6 · Aménager</p><h2>Partir des besoins, fonction par fonction</h2></div>
+<section class="sequence" id="s6">
+  <div class="scene" data-etat="7" aria-hidden="true">
+    <svg viewBox="0 0 400 300">
+      <rect x="6" y="6" width="388" height="58" rx="14" fill="#f4f2ee" stroke="#d4cfc6" stroke-width="2"/>
+      <g class="el" data-from="1"><rect class="nd" x="14" y="21" width="86" height="30" rx="15"/><text x="57" y="42" text-anchor="middle" font-size="16" font-weight="600">vision</text>
+        <rect class="nd" x="108" y="21" width="96" height="30" rx="15"/><text x="156" y="42" text-anchor="middle" font-size="16" font-weight="600">attention</text>
+        <rect class="nd" x="212" y="21" width="86" height="30" rx="15"/><text x="255" y="42" text-anchor="middle" font-size="16" font-weight="600">calcul</text>
+        <rect class="nd" x="306" y="21" width="80" height="30" rx="15"/><text x="346" y="42" text-anchor="middle" font-size="16" font-weight="600">gestes</text></g>
+      <g class="el" data-from="2"><text x="200" y="90" text-anchor="middle" font-size="17" font-weight="600" style="fill:#b45309">l'aide suit les besoins, pas l'étiquette</text></g>
+      <g class="el" data-from="3"><rect class="nd or" x="6" y="108" width="388" height="40" rx="10"/><text x="16" y="134" font-size="16" font-weight="600">Perception, regard</text><text x="170" y="134" font-size="16">rééducation orthoptique</text></g>
+      <g class="el" data-from="4"><rect class="nd or" x="6" y="154" width="388" height="40" rx="10"/><text x="16" y="180" font-size="16" font-weight="600">Geste, tracé</text><text x="170" y="180" font-size="16">clics plutôt que tracés</text></g>
+      <g class="el" data-from="5"><rect class="nd or" x="6" y="200" width="388" height="40" rx="10"/><text x="16" y="226" font-size="16" font-weight="600">Mémoire de travail</text><text x="170" y="226" font-size="16">entraîner ≠ aménager</text></g>
+      <g class="el" data-from="6"><rect class="nd or" x="6" y="246" width="388" height="40" rx="10"/><text x="16" y="272" font-size="16" font-weight="600">Calcul</text><text x="170" y="272" font-size="16">matériel et lecteur</text></g>
+      <g class="el" data-from="7"><rect x="6" y="104" width="388" height="190" rx="14" fill="#fff" stroke="#6b665d" stroke-width="2.5" stroke-dasharray="8 7"/>
+        <text x="200" y="184" text-anchor="middle" font-size="17" font-weight="600">aucune étude trouvée</text>
+        <text x="200" y="208" text-anchor="middle" font-size="16">qui compare ces pistes</text>
+        <text x="200" y="230" text-anchor="middle" font-size="16">pour un même élève</text></g>
+    </svg>
+  </div>
+  <div class="etqs">
+    <div class="etq" data-etat="1"><div class="carte">
+      <p>Avant d'aménager, identifier. Pour poser un TDC, le DSM-5 impose d'examiner la fonction visuelle dans le diagnostic différentiel. Et le diagnostic de dyspraxie ne se fonde pas sur un seul examen ou un seul symptôme.</p>
+      <div class="src"><span class="st c">Constaté</span> <a href="https://dumas.ccsd.cnrs.fr/dumas-04568020">Azzimani, 2023</a> · <a href="https://dumas.ccsd.cnrs.fr/dumas-03483925">Descamps, 2021</a></div></div></div>
+    <div class="etq" data-etat="2"><div class="carte">
+      <p>Le choix de l'aide dépend de la nature des besoins de l'élève, pas du diagnostic en soi. Analyser les besoins à l'avance a aussi un risque : abaisser les exigences (« c'est trop difficile pour lui ») sans avoir essayé.</p>
+      <div class="src"><span class="st c">Constaté</span> <a href="https://hal.science/hal-02320728">Assude et al., 2013</a> (réseau OPHRIS, France ; cite un texte officiel de 2004)</div></div></div>
+    <div class="etq" data-etat="3"><div class="carte">
+      <p>Perception et regard : la rééducation neurovisuelle relève de l'orthoptiste (en France, jusqu'à 20 séances prescrites pour un enfant dyspraxique). Chez des enfants strabiques ayant déjà suivi une rééducation, certains scores se sont normalisés : observation, sans groupe de comparaison.</p>
+      <div class="src"><span class="st c">Constaté</span> <a href="https://dumas.ccsd.cnrs.fr/dumas-04568020">Azzimani, 2023</a> · <a href="https://dumas.ccsd.cnrs.fr/dumas-05008925">Cannesson, 2024</a> (deux mémoires)</div></div></div>
+    <div class="etq" data-etat="4"><div class="carte">
+      <p>Geste et construction : alléger l'écriture et les tracés. Le projet MALIN remplace « recopie les phrases et souligne les verbes » par « clique sur les verbes », et adapte la présentation à l'organisation du regard. Étude comparative en cours, centrée sur la dyspraxie ; les auteurs envisagent aussi un intérêt pour les troubles de l'attention ou de la vision.</p>
+      <div class="src"><span class="st c">Constaté</span> <a href="https://hal.science/hal-05334655">Lincker et al., 2025</a> (résumé de projet)</div></div></div>
+    <div class="etq" data-etat="5"><div class="carte">
+      <p>Mémoire de travail visuo-spatiale : un entraînement informatisé l'améliore sur les tâches proches de l'entraînement chez des enfants TDAH, mais le transfert n'est pas démontré sur l'attention, les symptômes rapportés par les enseignants et le raisonnement mathématique. C'est un entraînement, pas un aménagement de classe.</p>
+      <div class="src"><span class="st c">Constaté</span> <a href="https://hal.science/hal-01312798">Dentz et al., 2016</a> (recension de 8 études contrôlées)</div></div></div>
+    <div class="etq" data-etat="6"><div class="carte">
+      <p>Calcul : des aménagements sont décrits pour le trouble des mathématiques : matériel de manipulation en évaluation, secrétaire-lecteur qui reformule la consigne, logiciels, formules mises à disposition. Un questionnaire rapporte un effet positif sur le ressenti des élèves ; l'efficacité sur les acquis n'est pas mesurée dans ces extraits.</p>
+      <div class="src"><span class="st e">Extrait</span> <a href="https://dumas.ccsd.cnrs.fr/dumas-01768908">Landais, 2016</a> · <a href="https://dumas.ccsd.cnrs.fr/dumas-02939577">Berrio-Arberet, 2020</a> (mémoires)</div></div></div>
+    <div class="etq" data-etat="7"><div class="carte">
+      <p>Aucune des sources trouvées ne compare ces pistes entre elles chez un même élève, ni ne dit laquelle aménager en premier selon la fonction atteinte. C'est le point faible de cette enquête et de la littérature repérée.</p>
+      <div class="src"><span class="st d">Déduit</span> · <span class="st n">non étudié</span></div></div></div>
+  </div>
+</section>
+
+<!-- ============ CONCLUSIONS ============ -->
+<main class="apres">
+  <h2>Ce que cela change</h2>
+  <p><span class="st d">Déduit</span> des sources ci-dessus.</p>
+  <ul>
+    <li>Une difficulté visuo-spatiale est un signal, pas un diagnostic. Avant de penser « dyspraxie », regarder aussi la vision (strabisme, troubles neurovisuels), l'attention, le calcul, l'histoire de la naissance.</li>
+    <li>Repérer la fonction touchée (perception, mémoire, geste, regard, attention) plutôt que de poser une étiquette : ce sont elles qui orientent l'aménagement.</li>
+    <li>La relation inverse vaut aussi, mais elle est plus nuancée : un trouble visuo-spatial et de l'orientation du regard serait présent chez plus de la moitié des dyspraxiques (sondage cité), sans être constant. Une classification en trois sous-types (12 % idéomotrice, 44 % visuo-spatiale ou visuo-constructive, 44 % mixte, sur 43 enfants) existe, mais elle n'est pas utilisée en pratique faute de consensus. <span class="st c">Constaté</span> <a href="https://dumas.ccsd.cnrs.fr/dumas-03483925">Descamps, 2021</a></li>
+    <li>Des auteurs se demandent même si le mot « dyspraxie » reste adapté quand le trouble du geste relève d'une perturbation perceptive visuo-spatiale. <span class="st c">Constaté</span> <a href="https://dumas.ccsd.cnrs.fr/dumas-03483925">Descamps, 2021</a> (qui cite d'autres auteurs)</li>
+  </ul>
+  <div class="bloc alerte"><strong>Rappel.</strong> Cette page ne pose aucun diagnostic. L'identification d'un trouble relève des professionnels de santé ; le centre PMS ou le pôle territorial peuvent aider à orienter. L'observation de l'élève par son enseignant reste le point de départ : c'est elle qui dit quelle fonction pose problème en classe.</div>
+
+  <h2 style="margin-top:48px">Limites de cette enquête</h2>
+  <ul>
+    <li>Sources surtout françaises ou québécoises. Aucune source issue de la Fédération Wallonie-Bruxelles.</li>
+    <li>Beaucoup de mémoires de fin d'études (DUMAS) : niveau de preuve plus faible qu'un article évalué par les pairs.</li>
+    <li>Effectifs faibles : 10 élèves observés (Petitfour), 15 enfants TDC (Gauduel, résultats préliminaires), 15 enfants 22q11.2 (Favre), 89 dossiers cliniques rétrospectifs d'un seul centre (Joffroy-Frixons).</li>
+    <li>Les textes longs ont été lus sur leurs 4000 premiers mots. Les sources marquées « Extrait » n'ont pas été lues en entier.</li>
+    <li>Les études de classe trouvées portent toutes sur la dyspraxie : aucune sur d'autres profils. Biais de recherche possible.</li>
+    <li>Origines recherchées sans donnée visuo-spatiale utilisable : troubles du spectre de l'alcoolisation fœtale (revue de Hattouti, 2020, sans résultat visuo-spatial propre), syndrome de Turner (cité seulement en comparaison).</li>
+    <li>Aménagements : une seule passe de recherche ; sources surtout des mémoires (orthoptie, orthophonie) et un projet encore en cours (MALIN). Aucune comparaison entre fonctions, aucune source de la Fédération Wallonie-Bruxelles.</li>
+    <li>Un lien qui répond n'atteste pas que la source dise ce qui est écrit ici : le statut de chaque phrase fait foi.</li>
+  </ul>
+
+  <h2 style="margin-top:48px">Références du corpus RISS</h2>
+  <table>
+    <thead><tr><th>Source</th><th>Type</th><th>Identifiant RISS</th></tr></thead>
+    <tbody>
+      <tr><td>Joffroy-Frixons, Colas, Abed, Gruel et Habib (2025). Le syndrome de dysfonctions non verbales (SDNV). <em>Neuropsychiatrie de l'Enfance et de l'Adolescence</em>.</td><td>Article</td><td>W4412454689</td></tr>
+      <tr><td>Gruel (2025). Le syndrome de dysfonction non verbale (S.D.N.V.).</td><td>Thèse de médecine</td><td>dumas-05139935</td></tr>
+      <tr><td>Saliba et al. (2017). Accidents vasculaires cérébraux ischémiques artériels néonatals : synthèse des recommandations.</td><td>Recommandations</td><td>hal-02007826</td></tr>
+      <tr><td>Cannesson (2024). L'impact du strabisme sur le TVPS 4.</td><td>Mémoire d'orthoptie</td><td>dumas-05008925</td></tr>
+      <tr><td>Favre, Piveteau, Babinet et Demily (2024). Extent of magnitude representation deficit and relationship with arithmetic skills in children with 22q11.2DS. <em>Orphanet Journal of Rare Diseases</em>.</td><td>Article</td><td>hal-04749471</td></tr>
+      <tr><td>Giraud (2023). Connaissances des médecins généralistes sur la prématurité.</td><td>Thèse de médecine</td><td>dumas-04119386</td></tr>
+      <tr><td>Lamouche (2021). Les troubles neurovisuels chez un enfant paralysé cérébral.</td><td>Mémoire d'orthophonie</td><td>dumas-03516576</td></tr>
+      <tr><td>Bakiri, Charvin et Fort (2022). Les neurofibromatoses de type I.</td><td>Mémoire</td><td>dumas-03999290</td></tr>
+      <tr><td>Poirel et al. (2011). The shift from local to global visual processing in 6-year-old children. <em>PLoS ONE</em>.</td><td>Article</td><td>hal-02951491</td></tr>
+      <tr><td>Hamdioui (2022). Phénotypage neurodéveloppemental multidimensionnel du Haut Potentiel.</td><td>Thèse</td><td>tel-04462732</td></tr>
+      <tr><td>Diu, Batty et Bouvet (2024). Habiletés visuospatiales dans l'autisme : variabilité interindividuelle.</td><td>Poster</td><td>hal-04733991</td></tr>
+      <tr><td>Diu (2025). Habiletés visuo-spatiales dans l'autisme.</td><td>Thèse</td><td>tel-05412255</td></tr>
+      <tr><td>Schwartz (2017). Raisonnement transitif et dyscalculie : étude par IRMf chez l'enfant.</td><td>Thèse</td><td>tel-01737805</td></tr>
+      <tr><td>Bongiovanni (2010). Le vocabulaire mathématique chez des enfants dyscalculiques.</td><td>Mémoire</td><td>dumas-01521162</td></tr>
+      <tr><td>Gomez, Mithalal et Hanssen (2025). Troubles de la coordination et visualisation en géométrie.</td><td>Actes de colloque</td><td>hal-05295380</td></tr>
+      <tr><td>Gauduel, Roullet, Mithalal et Gomez (2025). Raisonnement et perception géométrique dans le développement moteur typique et atypique.</td><td>Poster</td><td>hal-05177831</td></tr>
+      <tr><td>Petitfour (2015). Enseignement de la géométrie à des élèves dyspraxiques visuospatiaux inclus en classe ordinaire.</td><td>Article</td><td>hal-02268415</td></tr>
+      <tr><td>Descamps (2021). Les troubles de l'orientation du regard dans la dyspraxie visuospatiale.</td><td>Mémoire d'orthoptie (début lu)</td><td>dumas-03483925</td></tr>
+      <tr><td>Azzimani (2023). Entraînement visuel chez les dyspraxiques.</td><td>Mémoire d'orthoptie (début lu)</td><td>dumas-04568020</td></tr>
+      <tr><td>Assude et al. (2013). Les recherches sur la scolarisation de l'observatoire des pratiques sur le handicap (OPHRIS).</td><td>Synthèse de réseau (début lu)</td><td>hal-02320728</td></tr>
+      <tr><td>Lincker et al. (2025). MALIN : MAnuels scoLaires INclusifs.</td><td>Résumé de projet</td><td>hal-05334655</td></tr>
+      <tr><td>Dentz, Parent, Gauthier, Guay et Romo (2016). L'entraînement de la mémoire de travail par le programme Cogmed et le TDAH. <em>Psychologie française</em>.</td><td>Recension</td><td>hal-01312798</td></tr>
+      <tr><td>Landais (2016). Brochure sur le trouble spécifique des apprentissages en mathématiques.</td><td>Mémoire d'orthophonie (extrait)</td><td>dumas-01768908</td></tr>
+      <tr><td>Berrio-Arberet (2020). Clinique orthophonique et pratique enseignante dans le cadre d'un TSAM.</td><td>Mémoire (extrait)</td><td>dumas-02939577</td></tr>
+      <tr><td>Vialatte (2020). Caractérisation des dyslexies visuo-attentionnelles.</td><td>Thèse (titre et extrait)</td><td>tel-03346010</td></tr>
+      <tr><td>Hattouti (2020). Neuropsychologie des troubles du spectre de l'alcoolisation fœtale. <em>Revue québécoise de psychologie</em>.</td><td>Article (lu, sans résultat visuo-spatial)</td><td>hal-04741349</td></tr>
+    </tbody>
+  </table>
+</main>
+
+<footer>
+  <img src="plai-logo.jpg" alt="PLAI">
+  <p><strong>Difficultés visuo-spatiales : pas toujours une dyspraxie</strong> · Pôle Liégeois d'Accompagnement vers une École Inclusive</p>
+  <p>Brouillon de travail : à relire et compléter avant diffusion.</p>
+</footer>
+
+<script>
+// Le défilement déclenche, il ne pilote pas : l'étiquette visible fixe l'état de la scène.
+function appliquer(scene, e) {
+  scene.dataset.etat = e;
+  scene.querySelectorAll("[data-from]").forEach(el => {
+    const de = +el.dataset.from, a = el.dataset.to ? +el.dataset.to : Infinity;
+    el.classList.toggle("on", e >= de && e <= a);
+  });
+  scene.querySelectorAll("[data-g]").forEach(g => {
+    const n = +g.dataset.g, t = g.querySelector(".tile");
+    g.querySelectorAll(".tl").forEach(x => x.classList.toggle("on", e >= n));
+    t.classList.toggle("on", e >= n);
+    t.classList.toggle("vert", !!g.dataset.vert);
+    t.classList.toggle("hot", e === n);
+  });
+}
+document.querySelectorAll(".sequence").forEach(seq => {
+  const scene = seq.querySelector(".scene");
+  appliquer(scene, 0);   // le HTML porte l'état final : visible tel quel sans JavaScript
+  const obs = new IntersectionObserver(es => es.forEach(en => {
+    const etq = en.target.closest(".etq");
+    etq.classList.toggle("vue", en.isIntersecting);
+    if (en.isIntersecting) appliquer(scene, +etq.dataset.etat);
+  }), { rootMargin: "-20% 0px -30% 0px" });
+  seq.querySelectorAll(".etq .carte").forEach(c => obs.observe(c));
+});
+</script>
+<noscript><style>.el{opacity:1!important;translate:0 0!important}.trace{stroke-dashoffset:0!important}.tile{fill:#fff0e3!important}.tl{opacity:1!important}.etq .carte{opacity:1!important}</style></noscript>
+</body>
+</html>

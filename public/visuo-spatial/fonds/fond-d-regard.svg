@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Parcours du regard sur une figure, avec une zone ignorée">
+<title>Parcours du regard sur une figure, avec une zone ignorée</title>
+<defs><linearGradient id="fade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#faf9f7" stop-opacity="1"/><stop offset=".30" stop-color="#faf9f7" stop-opacity=".92"/><stop offset=".62" stop-color="#faf9f7" stop-opacity="0"/></linearGradient></defs>
+<g fill="none" stroke="#0f6e56" stroke-width="4" stroke-linejoin="round" opacity=".5">
+  <rect x="930" y="270" width="520" height="340" rx="6"/>
+  <path d="M930 270 L1450 610 M1450 270 L930 610"/>
+  <circle cx="1190" cy="440" r="92"/>
+  <path d="M1000 610 L1085 485 L1170 610" />
+  <path d="M1300 270 V420 H1450"/>
+</g>
+<g fill="none" stroke="#1d9e75" stroke-width="2" stroke-dasharray="10 10" opacity=".45"><ellipse cx="1340" cy="560" rx="130" ry="70"/></g>
+<path d="M960 300 L985 330 L1030 305 L1055 345 L1010 560 L1040 600 L1075 520 L1125 495 L1210 330 L1330 300 L1400 360 L1120 420 L1000 455 L1225 590 L1195 455" fill="none" stroke="#f97316" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<circle cx="960" cy="300" r="16" fill="#f97316" fill-opacity=".3" stroke="#f97316" stroke-width="2.5" opacity=".8"/>
+<circle cx="985" cy="330" r="22" fill="#f97316" fill-opacity=".3" stroke="#f97316" stroke-width="2.5" opacity=".8"/>
+<circle cx="1030" cy="305" r="30" fill="#f97316" fill-opacity=".3" stroke="#f97316" stroke-width="2.5" opacity=".8"/>
+<circle cx="1055" cy="345" r="20" fill="#f97316" fill-opacity=".3" stroke="#f97316" stroke-width="2.5" opacity=".8"/>
+<circle cx="1010" cy="560" r="36" fill="#f97316" fill-opacity=".3" stroke="#f97316" stroke-width="2.5" opacity=".8"/>
+<circle cx="1040" cy="600" r="24" fill="#f97316" fill-opacity=".3" stroke="#f97316" stroke-width="2.5" opacity=".8"/>
+<circle cx="1075" cy="520" r="30" fill="#f97316" fill-opacity=".3" stroke="#f97316" stroke-width="2.5" opacity=".8"/>
+<circle cx="1125" cy="495" r="14" fill="#f97316" fill-opacity=".3" stroke="#f97316" stroke-width="2.5" opacity=".8"/>
+<circle cx="1210" cy="330" r="12" fill="#f97316" fill-opacity=".3" stroke="#f97316" stroke-width="2.5" opacity=".8"/>
+<circle cx="1330" cy="300" r="14" fill="#f97316" fill-opacity=".3" stroke="#f97316" stroke-width="2.5" opacity=".8"/>
+<circle cx="1400" cy="360" r="12" fill="#f97316" fill-opacity=".3" stroke="#f97316" stroke-width="2.5" opacity=".8"/>
+<circle cx="1120" cy="420" r="18" fill="#f97316" fill-opacity=".3" stroke="#f97316" stroke-width="2.5" opacity=".8"/>
+<circle cx="1000" cy="455" r="12" fill="#f97316" fill-opacity=".3" stroke="#f97316" stroke-width="2.5" opacity=".8"/>
+<circle cx="1225" cy="590" r="10" fill="#f97316" fill-opacity=".3" stroke="#f97316" stroke-width="2.5" opacity=".8"/>
+<circle cx="1195" cy="455" r="16" fill="#f97316" fill-opacity=".3" stroke="#f97316" stroke-width="2.5" opacity=".8"/>
+<rect width="1600" height="900" fill="url(#fade)"/>
+</svg>

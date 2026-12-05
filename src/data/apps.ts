@@ -3326,6 +3326,20 @@ const apps: AppItem[] = [
     devBanner: true,
   },
   {
+    id: 'visuo-spatial-dyspraxie',
+    audience: 'enseignant',
+    name: 'Visuo-spatial : pas toujours dyspraxie',
+    description:
+      "Une difficulté visuo-spatiale ne signifie pas toujours dyspraxie. Enquête illustrée dans le corpus scientifique RISS : autres origines possibles (attention, calcul, vision, naissance, génétique), un mot qui recouvre plusieurs fonctions, premières pistes d'aménagement. Brouillon de travail, preuves limitées.",
+    url: '/visuo-spatial/index.html',
+    emoji: '👁️',
+    category: 'Visuo-spatial',
+    status: 'en-développement',
+    color: 'teal',
+    section: 'sensibilisation',
+    devBanner: true,
+  },
+  {
     id: 'feedback-adapt',
     audience: 'enseignant + élève',
     name: 'Feed-Back Adapt',
