@@ -308,7 +308,7 @@ const apps: AppItem[] = [
               'Orientation automatique, portrait ou paysage ; la taille approximative des pictos s\'affiche avant impression',
               'Ajoutez un titre, un texte de pied de page et une date, sans nom d\'élève',
               '"Imprimer ou enregistrer en PDF" : logo PLAI et crédit de la banque inclus',
-              'Le tableau reste mémorisé dans le navigateur de l\'appareil utilisé',
+              '"Enregistrer" range le tableau dans votre compte sous son titre ; "Mes tableaux" permet de le rouvrir, le copier ou le supprimer',
             ],
           },
           {
@@ -323,7 +323,7 @@ const apps: AppItem[] = [
           {
             title: 'Mode tablette (facultatif)',
             items: [
-              'Préparez le tableau sur la tablette elle-même, puis touchez "Mode tablette"',
+              'Sur la tablette, connectez-vous, ouvrez le tableau dans "Mes tableaux", puis touchez "Mode tablette"',
               'Plein écran : chaque case touchée est prononcée',
               'Pour sortir, touchez deux fois "Quitter"',
               'Sur iPad, "Accès guidé" (réglages d\'accessibilité) empêche de quitter l\'app',
