@@ -216,7 +216,7 @@ const apps: AppItem[] = [
     id: 'picto-lecture',
     audience: 'enseignant',
     name: 'Picto Lecture',
-    description: 'Deux usages : convertir un texte en pictogrammes (simplification inspirée du FALC, export PDF et Word) ou composer un tableau de langage assisté, à imprimer ou à utiliser sur tablette avec la voix.',
+    description: 'Deux usages : convertir un texte en pictogrammes (simplification inspirée du FALC, export PDF et Word) ou composer un TLA (tableau de langage assisté), à imprimer ou à utiliser sur tablette avec la voix.',
     url: 'https://picto-lecture.vercel.app',
     emoji: '🖼️',
     category: 'Lecture',
