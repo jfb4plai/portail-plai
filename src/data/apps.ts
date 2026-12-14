@@ -216,7 +216,7 @@ const apps: AppItem[] = [
     id: 'picto-lecture',
     audience: 'enseignant',
     name: 'Picto Lecture',
-    description: 'Convertit un texte en pictogrammes ARASAAC pour faciliter la lecture et la compréhension, avec simplification optionnelle inspirée du FALC. Export PDF et Word.',
+    description: 'Deux usages : convertir un texte en pictogrammes (simplification inspirée du FALC, export PDF et Word) ou composer un tableau de langage assisté, à imprimer ou à utiliser sur tablette avec la voix.',
     url: 'https://picto-lecture.vercel.app',
     emoji: '🖼️',
     category: 'Lecture',
@@ -252,7 +252,7 @@ const apps: AppItem[] = [
       howto: {
         steps: [
           {
-            title: 'Préparer un texte',
+            title: 'Mode Histoire : préparer un texte',
             items: [
               'Connectez-vous → "Nouvelle histoire"',
               'Donnez un titre au texte',
@@ -290,6 +290,52 @@ const apps: AppItem[] = [
               'PDF → impression directe pour la classe',
               'Word (.docx) → document éditable, images intégrées dans le texte, idéal pour travail élève',
               'Sauvegarder → retrouver l\'histoire depuis n\'importe quel appareil',
+            ],
+          },
+          {
+            title: 'Mode Tableau (TLA) : composer le tableau',
+            items: [
+              'Choisissez l\'onglet "Tableau (TLA)", puis une banque d\'images : ARASAAC, Sclera, Mulberry ou Consignes PLAI (une seule par tableau)',
+              'Réglez la grille : 1 à 6 pictos par ligne, 1 à 8 lignes',
+              'Écrivez un mot par ligne (ou partez d\'un modèle), puis "Remplir la grille"',
+              'Cliquez sur chaque case marquée "à vérifier" pour confirmer ou changer l\'image et choisir sa couleur',
+              'Sclera, Mulberry et Consignes PLAI ne couvrent pas tous les mots : l\'app indique combien restent sans image',
+            ],
+          },
+          {
+            title: 'Imprimer le tableau',
+            items: [
+              'Orientation automatique, portrait ou paysage ; la taille approximative des pictos s\'affiche avant impression',
+              'Ajoutez un titre, un texte de pied de page et une date, sans nom d\'élève',
+              '"Imprimer ou enregistrer en PDF" : logo PLAI et crédit de la banque inclus',
+              'Le tableau reste mémorisé dans le navigateur de l\'appareil utilisé',
+            ],
+          },
+          {
+            title: 'Faire parler le tableau',
+            items: [
+              'Dans une case, "Écouter" lit le mot avec la voix Charline (français de Belgique)',
+              'Mot mal prononcé : corrigez le champ "Prononciation" (« fisse » pour « fils »), le texte affiché ne change pas',
+              'Vitesse au choix : 100, 75 ou 50 %',
+              'Écoutez chaque case avant de la proposer aux élèves ; la voix demande une connexion internet',
+            ],
+          },
+          {
+            title: 'Mode tablette (facultatif)',
+            items: [
+              'Préparez le tableau sur la tablette elle-même, puis touchez "Mode tablette"',
+              'Plein écran : chaque case touchée est prononcée',
+              'Pour sortir, touchez deux fois "Quitter"',
+              'Sur iPad, "Accès guidé" (réglages d\'accessibilité) empêche de quitter l\'app',
+            ],
+          },
+          {
+            title: 'Banque Consignes PLAI (admins)',
+            items: [
+              'Les admins désignés voient "Admin : gérer la banque Consignes" sous le tableau',
+              'Une image par consigne (PNG, JPEG, WebP ou SVG, carrée sur fond blanc) ; le nom du fichier propose le mot',
+              'Cochez la validation, puis publiez : l\'image devient disponible pour tous les utilisateurs',
+              'Jamais de photo d\'élève : les images sont accessibles à toute personne qui a leur adresse',
             ],
           },
         ],
