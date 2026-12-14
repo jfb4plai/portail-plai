@@ -68,7 +68,9 @@ function GuideModal({ app, onClose }: { app: AppItem; onClose: () => void }) {
       >
         <div className={`flex items-center justify-between px-6 py-4 rounded-t-2xl ${c.bg} border-b ${c.border}`}>
           <div className="flex items-center gap-3">
-            <span className="text-3xl">{app.emoji}</span>
+            {app.logo
+            ? <img src={app.logo} alt="" className="w-9 h-9" />
+            : <span className="text-3xl">{app.emoji}</span>}
             <div>
               <h2 className="text-lg font-bold text-gray-800">{app.name}</h2>
               <div className="flex items-center gap-1.5">
@@ -218,7 +220,9 @@ function AppCard({
       )}
       <div className="flex flex-col flex-1 p-6">
         <div className="flex items-start justify-between mb-3">
-          <span className="text-4xl">{app.emoji}</span>
+          {app.logo
+            ? <img src={app.logo} alt="" className="w-10 h-10" />
+            : <span className="text-4xl">{app.emoji}</span>}
           <div className="flex flex-col items-end gap-1">
             {app.category && (
               <span className={`text-xs font-semibold px-2 py-1 rounded-full ${c.badge}`}>

@@ -19,6 +19,8 @@ export type AppItem = {
   description: string;
   url: string;
   emoji: string;
+  // Image affichée à la place de l'emoji (fichier de public/).
+  logo?: string;
   category: string;
   audience?: Audience;
   status: AppStatus;
